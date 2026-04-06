@@ -41,6 +41,7 @@ Here is the visual architecture of the project:
    └── vite.config.js
    ```
 
+
 ## 🛠️ Running Locally (For Educational Purposes)
 
 If you wish to explore the codebase or run the foundational setup locally, follow these steps:
@@ -48,19 +49,22 @@ If you wish to explore the codebase or run the foundational setup locally, follo
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/Khoyazone/PetroScanMTL.git
+   ```
 
 2. **Navigate to the project directory:**
    ```Bash
    cd PetroScanMTL
+   ```
 
 3. **Install the dependencies:**
    ```Bash
    npm install
+   ```
 
 4. **Run the development server:**
    ```Bash
    npm run dev
-
+   ```
 
 
 ## 🤝 Contributing
