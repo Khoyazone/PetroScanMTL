@@ -1,0 +1,177 @@
+/* ── Variables ── */
+:root {
+  --bg:       #0e0f11;
+  --surface:  #16181c;
+  --border:   #252830;
+  --text:     #e8eaf0;
+  --muted:    #6b7280;
+  --accent:   #f5a623;
+
+  --green:    #22c55e;
+  --yellow:   #eab308;
+  --orange:   #f97316;
+  --red:      #ef4444;
+  --blue:     #60a5fa;
+
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+  --sidebar-width: 300px;
+  --header-height: 52px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+#root { height: 100vh; display: flex; flex-direction: column; }
+
+/* ── Layout ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Leaflet overrides ── */
+.leaflet-container { background: #111; }
+
+.leaflet-control-zoom a {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+.leaflet-control-attribution {
+  background: rgba(14, 15, 17, .8) !important;
+  color: var(--muted) !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a { color: var(--muted) !important; }
+
+/* ── Price markers ── */
+.pm {
+  background: var(--bg);
+  border: 2px solid;
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans);
+}
+.pm.g    { border-color: var(--green);  color: var(--green);  }
+.pm.y    { border-color: var(--yellow); color: var(--yellow); }
+.pm.o    { border-color: var(--orange); color: var(--orange); }
+.pm.r    { border-color: var(--red);    color: var(--red);    }
+.pm.home { border-color: var(--blue);   color: var(--blue); font-size: 15px; padding: 3px 6px; }
+
+/* ── Popups Leaflet ── */
+.leaflet-popup-content-wrapper {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .6) !important;
+  color: var(--text) !important;
+}
+.leaflet-popup-tip           { background: var(--surface) !important; }
+.leaflet-popup-close-button  { color: var(--muted) !important; top: 8px !important; right: 8px !important; }
+.leaflet-popup-content       { margin: 12px 14px !important; }
+
+.pop-brand {
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.pop-name   { font-size: 14px; font-weight: 700; margin: 3px 0 2px; }
+.pop-addr   { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+.pop-prices { display: flex; gap: 12px; }
+.pp         { text-align: center; }
+.pp-v       { font-size: 15px; font-weight: 700; display: block; font-variant-numeric: tabular-nums; }
+.pp-l       { font-size: 9px; color: var(--muted); text-transform: uppercase; }
+.pop-foot {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .main { flex-direction: column; }
+}
+
+/* ── Bannière source de données ── */
+.data-banner {
+  padding: 5px 14px;
+  font-size: 11px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.data-banner a { text-decoration: none; font-weight: 600; }
+.data-banner a:hover { text-decoration: underline; }
+.data-banner.warning {
+  background: rgba(249,115,22,.12);
+  color: var(--orange);
+  border-bottom: 1px solid rgba(249,115,22,.25);
+}
+.data-banner.warning a { color: var(--orange); }
+.data-banner.success {
+  background: rgba(34,197,94,.08);
+  color: var(--green);
+  border-bottom: 1px solid rgba(34,197,94,.2);
+}
+.data-banner.success a { color: var(--green); }
+
+.refresh-btn {
+  margin-left: 10px;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  border-radius: 5px;
+  padding: 1px 8px;
+  font-size: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.15s;
+}
+.refresh-btn:hover:not(:disabled) { opacity: 1; }
+.refresh-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ── Loading screen ── */
+.loading-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
